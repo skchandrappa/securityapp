@@ -1,0 +1,56 @@
+erDiagram
+  users ||--o{ user_roles : has
+  roles ||--o{ user_roles : includes
+
+  users ||--|| auth_credentials : has
+  users ||--o{ oauth_accounts : has
+  users ||--o{ sessions : has
+  users ||--o{ devices : has
+
+  addresses ||--o{ customer_locations : used_by
+  addresses ||--o{ guard_profile : home_base
+  addresses ||--o{ payment_methods : billing
+
+  users ||--|| guard_profile : is
+  users ||--|| customer_profile : is
+  users ||--o{ guard_certifications : holds
+  users ||--o{ guard_skills : has
+  users ||--o{ guard_languages : speaks
+  users ||--o{ service_areas : covers
+  users ||--o{ guard_availability : sets
+  users ||--o{ guard_time_off : takes
+  users ||--o{ calendar_events : owns
+
+  users ||--o{ reviews : writes
+  users ||--o{ reviews : receives
+
+  users ||--o{ jobs : creates
+  customer_locations ||--o{ jobs : at
+  jobs ||--o{ job_requirements : has
+  jobs ||--o{ job_candidates : proposes
+  users ||--o{ job_candidates : candidate
+
+  jobs ||--o{ assignments : allocates
+  users ||--o{ assignments : works
+  assignments ||--o{ attendance_events : logs
+
+  users ||--o{ payment_methods : has
+  jobs ||--o{ invoices : generates
+  users ||--o{ invoices : billed_to
+
+  invoices ||--o{ payments : has
+  payments ||--o{ refunds : may_have
+  assignments ||--o{ tips : can_get
+  payments ||--o{ tips : funds
+
+  users ||--o{ payouts : receives
+  users ||--o{ ledger_transactions : records
+  invoices ||--o{ ledger_transactions : reference
+  payments ||--o{ ledger_transactions : reference
+  payouts ||--o{ ledger_transactions : reference
+
+  users ||--o{ notifications : receives
+  users ||--o{ support_tickets : opens
+  jobs ||--o{ support_tickets : about
+  users ||--o{ audit_log : actor
+  users ||--o{ documents : owns
